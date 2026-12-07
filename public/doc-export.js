@@ -4,7 +4,6 @@
   var VARS = { '--accent': '#b3261e', '--ink': '#111111', '--text': '#2b2b2b', '--muted': '#555555' };
 
   var WORD_CSS = [
-    '@page WordSection1 { size: 21cm 29.7cm; margin: 1.5cm 1.6cm; mso-page-orientation: portrait; }',
     'div.WordSection1 { page: WordSection1; }',
     'body { font-family: Calibri, Arial, sans-serif; font-size: 10pt; color: #2b2b2b; }',
     'table { border-collapse: collapse; }',
@@ -34,6 +33,27 @@
     '.bar-off { color: #cfcfcf; }'
   ].join('\n');
 
+
+  // Applied to one-page documents (the resume) so Word's looser spacing still fits a single A4 page.
+  var COMPACT_CSS = [
+    'body { font-size: 8pt; }',
+    'p { margin: 0 0 1pt 0; }',
+    '.name { font-size: 20pt; }',
+    '.role { font-size: 9.5pt; margin: 1pt 0 3pt 0; }',
+    '.contact { font-size: 7.5pt; }',
+    '.rule { margin: 3pt 0 0 0; }',
+    'h2 { font-size: 10.5pt; margin: 5pt 0 2pt 0; }',
+    '.title { font-size: 8.8pt; }',
+    '.sub { font-size: 8pt; }',
+    '.when { font-size: 7.5pt; }',
+    'ul { margin-top: 0; margin-bottom: 0; margin-left: 13pt; }',
+    'li { font-size: 8pt; margin: 0; }',
+    '.item { margin-bottom: 1.5pt; }',
+    '.skill-name { font-size: 8pt; }',
+    '.bar { font-size: 6pt; margin: 0 0 1.5pt 0; }',
+    '.award { padding: 2pt 6pt; }',
+    '.link { font-size: 7pt; }'
+  ].join('\n');
   function resolveVars(s) {
     return s.replace(/var\((--[a-z]+)\)/g, function (m, name) { return VARS[name] || '#111111'; });
   }
@@ -140,15 +160,15 @@
     });
   }
 
-  function convertHeader(root, photoUrl) {
+  function convertHeader(root, photoUrl, size) {
     var header = root.querySelector('.header');
     var info = header.querySelector('div');
     var img = header.querySelector('img');
     var t = table();
     var cells = [];
     if (img && photoUrl) {
-      var pic = mk('img', { src: photoUrl, width: '84', height: '84', alt: img.getAttribute('alt') || '' });
-      cells.push(cell({ width: '96', style: 'padding-right:12pt' }, [pic]));
+      var pic = mk('img', { src: photoUrl, width: String(size), height: String(size), alt: img.getAttribute('alt') || '' });
+      cells.push(cell({ width: String(size + 12), style: 'padding-right:12pt' }, [pic]));
     }
     cells.push(cell({ valign: 'middle' }, [info]));
     addRow(t, cells);
@@ -175,11 +195,12 @@
 
   function build(title) {
     var page = document.querySelector('.page');
+    var compact = page.getAttribute('data-doc-layout') === 'compact';
     var root = page.cloneNode(true);
     root.querySelectorAll('svg').forEach(function (s) { s.remove(); });
 
     return loadPhoto(page).then(function (photo) {
-      convertHeader(root, photo && photo.url);
+      convertHeader(root, photo && photo.url, compact ? 60 : 84);
       convertContact(root);
       convertRows(root);
       convertSkills(root);
@@ -191,7 +212,7 @@
       var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
         '<head><meta charset="utf-8"><title>' + title + '</title>' +
         '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-        '<style>' + WORD_CSS + '</style></head><body><div class="WordSection1">' + body + '</div></body></html>';
+        '<style>@page WordSection1 { size: 21cm 29.7cm; margin: ' + (compact ? '0.8cm 1.3cm 0.6cm 1.3cm' : '1.5cm 1.6cm') + '; mso-page-orientation: portrait; }\n' + WORD_CSS + (compact ? '\n' + COMPACT_CSS : '') + '</style></head><body><div class="WordSection1">' + body + '</div></body></html>';
 
       var boundary = '----=_NextPart_' + Date.now().toString(16);
       var parts = [
