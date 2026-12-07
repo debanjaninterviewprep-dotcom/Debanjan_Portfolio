@@ -26,6 +26,9 @@ export default function Certifications() {
                   {cert.issuer}
                   {cert.certification && ` — ${cert.certification}`}
                 </p>
+                {cert.date && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{cert.date}</p>
+                )}
                 <p className="mt-2 text-slate-700 dark:text-slate-300">{cert.description}</p>
                 {cert.certificateUrl && (
                   <a

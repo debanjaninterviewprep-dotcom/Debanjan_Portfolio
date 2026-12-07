@@ -25,10 +25,12 @@ export default function About() {
             more leveraged engineer for the team.
           </p>
           <p className="mt-4 text-slate-700 dark:text-slate-300 leading-relaxed">
-            Alongside core engineering work, I'm actively expanding into{' '}
-            <strong>low-code and AI-assisted platforms</strong> — <strong>Power Apps</strong>,{' '}
-            <strong>Power Platform</strong>, and <strong>Copilot Studio</strong> — to combine
-            system-level development with modern platform tools and deliver business value faster.
+            Alongside core engineering work, I design and build <strong>AI agents in Microsoft
+            Copilot Studio</strong> — grounded in <strong>SharePoint knowledge sources</strong>, extended
+            with <strong>skills</strong> and <strong>tools</strong> (SharePoint list CRUD, document
+            uploads, <strong>Power Automate</strong> flows), and deployed to <strong>Microsoft Teams</strong>.
+            I'm also growing across <strong>Power Apps</strong> and the wider <strong>Power Platform</strong> to
+            combine system-level development with modern platform tools and deliver business value faster.
           </p>
         </div>
 
@@ -45,7 +47,10 @@ export default function About() {
               <span className="text-slate-500 dark:text-slate-400">Stack:</span> .NET • C# • Angular • Web API
             </li>
             <li>
-              <span className="text-slate-500 dark:text-slate-400">Learning:</span> React, Power Apps, Power Platform, Copilot Studio
+              <span className="text-slate-500 dark:text-slate-400">AI agents:</span> Copilot Studio, SharePoint, Power Automate
+            </li>
+            <li>
+              <span className="text-slate-500 dark:text-slate-400">Learning:</span> React, Power Apps, Power Platform
             </li>
             <li>
               <span className="text-slate-500 dark:text-slate-400">Location:</span> {profile.location}
