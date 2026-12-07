@@ -42,15 +42,15 @@
     '.role { font-size: 9.5pt; margin: 1pt 0 3pt 0; }',
     '.contact { font-size: 7.5pt; }',
     '.rule { margin: 3pt 0 0 0; }',
-    'h2 { font-size: 10.5pt; margin: 5pt 0 2pt 0; }',
+    'h2 { font-size: 10.5pt; margin: 7pt 0 3pt 0; }',
     '.title { font-size: 8.8pt; }',
     '.sub { font-size: 8pt; }',
     '.when { font-size: 7.5pt; }',
-    'ul { margin-top: 0; margin-bottom: 0; margin-left: 13pt; }',
-    'li { font-size: 8pt; margin: 0; }',
-    '.item { margin-bottom: 1.5pt; }',
+    'ul { margin-top: 0.5pt; margin-bottom: 0; margin-left: 13pt; }',
+    'li { font-size: 8pt; margin: 0 0 0.8pt 0; }',
+    '.item { margin-bottom: 2.4pt; }',
     '.skill-name { font-size: 8pt; }',
-    '.bar { font-size: 6pt; margin: 0 0 1.5pt 0; }',
+    '.bar { font-size: 6pt; margin: 0 0 3pt 0; }',
     '.award { padding: 2pt 6pt; }',
     '.link { font-size: 7pt; }'
   ].join('\n');
@@ -200,7 +200,7 @@
     root.querySelectorAll('svg').forEach(function (s) { s.remove(); });
 
     return loadPhoto(page).then(function (photo) {
-      convertHeader(root, photo && photo.url, compact ? 60 : 84);
+      convertHeader(root, photo && photo.url, compact ? 68 : 84);
       convertContact(root);
       convertRows(root);
       convertSkills(root);
@@ -212,7 +212,7 @@
       var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
         '<head><meta charset="utf-8"><title>' + title + '</title>' +
         '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-        '<style>@page WordSection1 { size: 21cm 29.7cm; margin: ' + (compact ? '0.8cm 1.3cm 0.6cm 1.3cm' : '1.5cm 1.6cm') + '; mso-page-orientation: portrait; }\n' + WORD_CSS + (compact ? '\n' + COMPACT_CSS : '') + '</style></head><body><div class="WordSection1">' + body + '</div></body></html>';
+        '<style>@page WordSection1 { size: 21cm 29.7cm; margin: ' + (compact ? '1cm 1.3cm 0.6cm 1.3cm' : '1.5cm 1.6cm') + '; mso-page-orientation: portrait; }\n' + WORD_CSS + (compact ? '\n' + COMPACT_CSS : '') + '</style></head><body><div class="WordSection1">' + body + '</div></body></html>';
 
       var boundary = '----=_NextPart_' + Date.now().toString(16);
       var parts = [
